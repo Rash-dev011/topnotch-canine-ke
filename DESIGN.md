@@ -62,7 +62,6 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1
-    letterSpacing: "0.06em"
   small:
     fontFamily: "Jost, Futura, Century Gothic, sans-serif"
     fontSize: "0.875rem"
@@ -134,9 +133,6 @@ components:
     backgroundColor: "rgb(255 255 255 / 0.88)"
     textColor: "{colors.ink}"
     height: "104px"
-  header-scrolled:
-    backgroundColor: "rgb(255 255 255 / 0.88)"
-    height: "76px"
   nav-link:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
@@ -182,7 +178,7 @@ The system refuses tactical-costume styling: stencil type, camouflage, glowing e
 
 **Key Characteristics:**
 - White ground, ink type, one red for action.
-- Jost 500 in sentence case for every heading, set large and tight; uppercase is reserved for small navigational labels.
+- Jost 500 in sentence case for every heading, set large and tight; labels, navigation and table heads are sentence case too. The only uppercase on the site is the logo wordmark.
 - Square corners everywhere; the only non-rectangular shape is the diagonal cut.
 - Ruled lists with a 2px ink top rule and 1px dividers stand in for cards.
 - Full-width ink and steel bands carry weight; stone carries grouping.
@@ -232,11 +228,11 @@ A near-monochrome corporate palette, white and ink with steel and graphite for d
 - **Statement** (500, `statement`, 1.2, -0.015em): the record panel's statement, in sentence case.
 - **Lede** (400, `lede`, 1.5): the paragraph under a heading and the hero paragraph, capped at about 34rem to 40rem, in Muted (or On-Dark Muted on ink). Trio item heads and FAQ summaries use this size at 500.
 - **Body** (400, `body`, 1.6): running text, with a 68ch measure for long paragraphs and 72ch for legal prose.
-- **Label** (500, `label`, uppercase, 0.06em to 0.08em): main navigation, "more" links (at 0.875rem), the phone menu toggle, table column heads and contact list labels (0.8125rem, 0.08em), footer column heads (0.8125rem, 0.12em), certification badges.
+- **Label** (500, `label`, sentence case, no added tracking): main navigation (1rem), "more" links (1.0625rem), the phone menu toggle, table column heads, contact list labels and footer column heads (0.9375rem), certification badges.
 - **Step numeral** (300, 3rem, tabular): the numbered steps of the deployment sequence, in Logo Red.
 
 ### Named Rules
-**The Sentence Case Rule.** Every heading, button and statement is set in sentence case at weight 500. Uppercase is reserved for short navigational and tabular labels of a few words; it is never used for headings, statements or paragraphs.
+**The Sentence Case Rule.** Every heading, button and statement is set in sentence case at weight 500. This includes navigation, table heads and small labels: no uppercase with wide tracking anywhere outside the logo wordmark. Acronyms (NASDU, PROSAK, K9) keep their capitals.
 
 **The One Family Rule.** Jost only. No second display face, no monospace, no stencil.
 
@@ -248,7 +244,7 @@ A centred column of max 1280px with a fluid gutter (`gutter`, 20px to 80px) on e
 
 Ruled lists run on fixed column counts: four credentials, three services, five client names, four steps, three trio items, each separated by 1px vertical rules rather than gaps. They step down to two columns and then one at 900px and 560px.
 
-The header is sticky and translucent white: 104px tall at the top of the page, compacting to 76px once the page has scrolled 24px (the logo shrinks from 58px to 46px and the phone line above the nav is dropped on desktop).
+The header is sticky and translucent white at a fixed 104px. It never changes size; once the page has scrolled 24px it only gains a soft shadow. (Animating its height or logo width would reflow the page on every scroll.)
 
 The hero is a full-width ink band in three variants:
 - **Home (full):** the photograph runs edge to edge; the H1, paragraph and actions sit in a translucent ink panel on the left, max 680px wide, that extends to the viewport edge and ends on a 72px diagonal (`slant-panel`). The band is clamp(600px, 100svh minus header and credentials, 860px) tall so the credentials strip closes it inside the first screen.
@@ -307,10 +303,10 @@ Confident, flat and directional: a square start and a slanted end, like a lane m
 
 ### Links
 - **Inline link:** underline at 1px, offset 0.25em, in 40% of the text colour; on hover the underline and text turn Signal Red (white on dark).
-- **"More" link:** uppercase label in Signal Red (white on dark) with a 14px arrow that nudges 4px on hover.
+- **"More" link:** sentence-case label in Signal Red (white on dark) with a 14px arrow that nudges 4px on hover.
 
 ### Ruled lists (in place of cards)
-The system has no cards. Grouped content is set as ruled lists: a 2px Ink top rule, items divided by 1px Rule lines, generous padding (22px to 28px), and no backgrounds. Variants: credentials strip (four columns on steel), client names (five columns), trio (three columns), steps (four numbered columns on ink), rows (name, description and meta per line, used for services and breeds), timeline (date and event), contact list (uppercase label over value), FAQ (details elements with a red plus that turns 45 degrees when open), and the breeds table (uppercase column heads, stone row hover, the drive column in Ink words).
+The system has no cards. Grouped content is set as ruled lists: a 2px Ink top rule, items divided by 1px Rule lines, generous padding (24px to 28px, on the 4px grid), and no backgrounds. Variants: credentials strip (four columns on steel), client names (five columns), trio (three columns), steps (four numbered columns on ink), rows (name, description and meta per line, used for services and breeds), timeline (date and event), contact list (muted label over value), FAQ (details elements with a red plus that turns 45 degrees when open), and the breeds table (muted sentence-case column heads, stone row hover, the drive column in Ink words).
 
 ### Inputs / Fields
 - **Style:** white field, 1px Field Edge border, square corners, 52px min height, 12px 14px padding, Jost 400 at 1rem, Placeholder text; labels sit above in Jost 500 at 0.9375rem, optional markers in Muted.
@@ -318,7 +314,7 @@ The system has no cards. Grouped content is set as ruled lists: a 2px Ink top ru
 - **Error:** the red border and bottom bar plus a 0.875rem red message under the field. Selects use a drawn chevron.
 
 ### Navigation
-- **Desktop:** sticky, translucent white header (88% with blur), 104px tall, logo and two-line wordmark left; on the right, the phone line in Signal Red above uppercase nav links (0.9375rem, 500, 0.06em) and the small red button. Once scrolled it compacts to 76px over 300ms, drops the phone line and lifts on the header shadow. Hover draws a 2px red underline from the left over 240ms; the current page is red with the underline held.
+- **Desktop:** sticky, translucent white header (88% with blur), 104px tall, logo and two-line wordmark left; on the right, the phone line in Signal Red above sentence-case nav links (1rem, 500) and the small red button. Once scrolled it keeps its size and lifts on the header shadow. Hover draws a 2px red underline from the left over 240ms; the current page is red with the underline held.
 - **Phone (under 1024px):** 80px header, phone icon in a 44px ruled square, a bordered "Menu" toggle that swaps to "Close"; the menu opens as a full-width white panel of ruled rows below the header with the red button at the end. Escape closes it.
 
 ### Hero band (signature)
@@ -336,7 +332,7 @@ A ruled white panel beside the intro: a sentence-case statement at the Statement
 The last band on content pages: an ink band laid over its own photograph, with a left-weighted ink gradient (94% to 80% across the text side, 25% to 45% over the image) so the statement, lede, actions and large phone number read on the left. Under 1024px the scrim flattens to 80% ink.
 
 ### Footer (signature)
-Ink footer with a Signal Red field split off on a diagonal; three link columns under small uppercase heads on the red side, the logo, phone and address right-aligned on the ink side, and a legal line under a 1px translucent white rule that carries the photograph credit for licensed stock.
+Ink footer with a Signal Red field split off on a diagonal; three link columns under small sentence-case heads on the red side, the logo, phone and address right-aligned on the ink side, and a legal line under a 1px translucent white rule that carries the photograph credit for licensed stock.
 
 ## Do's and Don'ts
 
@@ -355,7 +351,8 @@ Ink footer with a Signal Red field split off on a diagonal; three link columns u
 - **Don't** add rounded corners, pill buttons or shadows on buttons, photos or panels.
 - **Don't** put content in cards with backgrounds and shadows; use rules.
 - **Don't** use red as a background band, section tint or decoration outside the footer split.
-- **Don't** set headings, statements or paragraphs in uppercase.
+- **Don't** set anything in uppercase with wide tracking except the logo wordmark.
+- **Don't** scale photographs on hover or animate the header's size; hover is a colour change or the 4px arrow nudge.
 - **Don't** caption or present stock photographs as the client's dogs, handlers or sites.
 - **Don't** extend the photo reveal beyond the home services trio and the first split photograph per page, and don't add a second entrance animation.
 - **Don't** show ratings as bars, dots or meters; write them as words.
